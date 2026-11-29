@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>Clarity</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.clarity.overlay</string>
+	<key>CFBundleName</key>
+	<string>Clarity</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Clarity captures your screen for Coding or System Design questions, an explicitly selected region, or Mac audio after you start meeting transcription.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Clarity transcribes audio on this Mac only after you start meeting transcription.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Clarity includes your microphone only when you choose Mic or Mac audio + Mic and start transcription.</string>
+</dict>
+</plist>

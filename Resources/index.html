@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta name="color-scheme" content="dark">
+  <title>Clarity</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell" aria-label="Clarity chat">
+    <header class="chrome" id="dragArea" aria-label="Move window">
+      <button class="icon-button" id="collapseButton" title="Collapse · Escape" aria-label="Collapse chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+    </header>
+      <div class="workspace-switch" role="group" aria-label="Interview workspace"><button id="codingButton" class="mode-button" aria-pressed="true">Coding</button><button id="behavioralButton" class="mode-button" aria-pressed="false">Behavioral</button><button id="designButton" class="mode-button" aria-pressed="false">System Design</button></div>
+    <section class="transcript" id="transcript" tabindex="0" aria-label="Conversation" aria-live="polite" aria-relevant="additions text">
+      <p class="welcome" id="welcomeState">Choose a workspace above. Behavioral uses your saved interview stories and sends text by default. Coding and System Design include a fresh screen capture. Use <code>/capture</code> to attach a region.</p>
+    </section>
+    <div class="status-line" id="statusLine" role="status" hidden><span id="statusText"></span></div>
+    <div class="composer">
+      <div id="capturePreview" class="capture-preview" hidden><img id="captureImage" alt="Screenshot attached to your next message"><button id="removeCaptureButton" class="text-button" aria-label="Remove attached screenshot">Remove screenshot</button></div>
+      <div class="input-row"><textarea id="problemInput" rows="2" placeholder="Message…" spellcheck="false" aria-label="Message" aria-describedby="composerHint"></textarea><button class="send-button" id="submitButton" title="Send · ⌘Enter" aria-label="Send message"><svg id="sendIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5m-4 4 4-4 4 4"/></svg><svg id="stopIcon" viewBox="0 0 20 20" aria-hidden="true" hidden><rect x="6" y="6" width="8" height="8" rx="1"/></svg></button></div>
+      <div class="prep-tools"><button id="importInterviewButton" class="text-button">Import interview prep…</button><button id="connectionButton" class="text-button" aria-label="ChatGPT connection">ChatGPT connection</button><span id="providerLabel" class="provider-label" role="status"></span></div>
+      <div class="composer-meta"><div class="mode-switch" role="group" aria-label="Response mode"><button id="fastButton" class="mode-button" aria-pressed="true">Fast</button><button id="thinkButton" class="mode-button" aria-pressed="false">Think</button></div><div class="audio-inline"><button id="audioToggle" class="audio-toggle" aria-label="Start transcription" aria-pressed="false" title="Start Mic + Mac audio transcription"><svg id="audioPlayIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg><svg id="audioPauseIcon" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M7 4v12M13 4v12"/></svg></button><span id="audioStatus" class="audio-status" role="status">Mic + Mac · paused</span></div><span class="capture-hint" id="captureHint">Captures this screen when you send.</span></div>
+      <span id="composerHint" class="sr-only">Command Enter sends. Escape stops a response, or collapses the chat. Commands: /fast, /think, /language Python, /clear (/new alias), /capture, /context auto|proplane|coding|design|interview, /context for status, /context add PACK TEXT, /help. Clear retains your workspace; saved background notes remain.</span>
+    </div>
+  </main>
+</body>
+</html>
